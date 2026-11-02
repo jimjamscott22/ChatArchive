@@ -1,4 +1,10 @@
-export const API_URL = "http://localhost:8000";
+// When the backend serves this bundle (port 8000), call it same-origin so
+// opening the app via 127.0.0.1 vs localhost doesn't trip CORS. The Vite dev
+// server (5173) still targets the backend directly.
+export const API_URL =
+  typeof window !== "undefined" && window.location.port === "8000"
+    ? window.location.origin
+    : "http://localhost:8000";
 
 const TOKEN_KEY = "chatarchive_api_token";
 

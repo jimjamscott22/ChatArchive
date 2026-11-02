@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=ChatArchive
+Comment=Serve the bundled ChatArchive on http://localhost:8000
+Exec=/home/jimjamscozz/Desktop/GitHub-Repos/ChatArchive/scripts/run-bundled.sh
+Icon=/home/jimjamscozz/Desktop/GitHub-Repos/ChatArchive/docs/img/chat-shot-icon.png
+Terminal=true
+Categories=Utility;
