@@ -218,6 +218,15 @@ describe("App UI improvements", () => {
     vi.stubGlobal("open", vi.fn());
   });
 
+  it("shows a conversation-count badge on each sidebar project row", async () => {
+    render(<App />);
+    const projectRow = (await screen.findAllByText("Archive polish"))
+      .map((el) => el.closest(".project-drop-zone"))
+      .find((row): row is Element => row !== null)!;
+    expect(within(projectRow as HTMLElement).getByLabelText("1 conversations")).toHaveTextContent("1");
+    expect(screen.getByLabelText("0 conversations")).toHaveTextContent("0");
+  });
+
   it("cancels conversation deletion and keeps failures recoverable", async () => {
     let deletes = 0;
     installFetchMock({ action: (_url, init) => init?.method === "DELETE"

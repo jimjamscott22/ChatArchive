@@ -1672,7 +1672,11 @@ export default function App() {
                         }}
                         title="Uncategorized conversations"
                       >
-                        <FolderOpen size={14} aria-hidden="true" /> Uncategorized
+                        <FolderOpen size={14} aria-hidden="true" />
+                        <span className="project-drop-name">Uncategorized</span>
+                        <span className="project-drop-count" aria-label={`${uncategorizedCount} conversations`}>
+                          {uncategorizedCount}
+                        </span>
                       </div>
                       {allProjects.map((project) => (
                         <div
@@ -1706,7 +1710,13 @@ export default function App() {
                             className="project-drop-color-dot"
                             style={{ backgroundColor: project.color || "#8B5CF6" }}
                           />
-                          {project.name}
+                          <span className="project-drop-name">{project.name}</span>
+                          <span
+                            className="project-drop-count"
+                            aria-label={`${project.conversation_count ?? 0} conversations`}
+                          >
+                            {project.conversation_count ?? 0}
+                          </span>
                         </div>
                       ))}
                     </div>
