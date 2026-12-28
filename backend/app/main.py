@@ -4,9 +4,6 @@ import json
 import logging
 import os
 import sys
-import threading
-import time
-import webbrowser
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Literal, List
@@ -2324,38 +2321,10 @@ if _frontend_dist and _frontend_dist.exists():
         return FileResponse(_frontend_dist / "index.html")
 
 
-def _open_browser_delayed(url: str, delay: float = 2.0) -> None:
-    time.sleep(delay)
-    webbrowser.open(url)
-
-
 if __name__ == "__main__":
-    if getattr(sys, "frozen", False):
-        # When running as a PyInstaller bundle there is no attached console,
-        # so sys.stdout/stderr are None.  Redirect them to a log file so that
-        # uvicorn's logging formatters (which call stream.isatty()) don't crash.
-        log_path = Path(sys.executable).parent / "chatarchive.log"
-        _log_file = open(log_path, "w", buffering=1, encoding="utf-8")
-        sys.stdout = _log_file
-        sys.stderr = _log_file
-        logging.basicConfig(stream=_log_file, level=logging.INFO)
-
-        threading.Thread(
-            target=_open_browser_delayed,
-            args=("http://localhost:8000",),
-            daemon=True,
-        ).start()
-        uvicorn.run(
-            app,
-            host=os.environ.get("CHATARCHIVE_HOST", "127.0.0.1"),
-            port=8000,
-            reload=False,
-            log_config=None,
-        )
-    else:
-        uvicorn.run(
-            "app.main:app",
-            host=os.environ.get("CHATARCHIVE_HOST", "127.0.0.1"),
-            port=8000,
-            reload=True,
-        )
+    uvicorn.run(
+        "app.main:app",
+        host=os.environ.get("CHATARCHIVE_HOST", "127.0.0.1"),
+        port=8000,
+        reload=True,
+    )

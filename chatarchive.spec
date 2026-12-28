@@ -10,7 +10,7 @@ FRONTEND_DIST = ROOT / "frontend" / "dist"
 block_cipher = None
 
 a = Analysis(
-    [str(BACKEND / "app" / "main.py")],
+    [str(BACKEND / "windows_launcher.py")],
     pathex=[str(BACKEND)],
     binaries=[],
     datas=[

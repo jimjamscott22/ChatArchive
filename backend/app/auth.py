@@ -4,19 +4,20 @@ from collections.abc import Sequence
 import os
 import secrets
 
-from dotenv import load_dotenv
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-load_dotenv()
+from app.runtime_config import get_runtime_paths, load_runtime_env
+
+load_runtime_env()
 
 _raw_token = os.environ.get("APP_API_TOKEN")
 if not _raw_token:
     raise RuntimeError(
         "APP_API_TOKEN must be set. Generate one with: "
         'python -c "import secrets; print(secrets.token_hex(32))" '
-        "and add it to backend/.env"
+        f"and add it to {get_runtime_paths().env_file}"
     )
 API_TOKEN: str = _raw_token
 

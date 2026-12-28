@@ -140,6 +140,14 @@ kill <PID>
    
    Navigate to `http://localhost:5173`
 
+### Windows release
+
+Run `.\build.ps1` on Windows. The script prints the path to `ChatArchive.zip`, which is the file to distribute. Extract the ZIP and run `ChatArchive.exe` from the extracted folder.
+
+Create `%LOCALAPPDATA%\ChatArchive` and put your `.env` there before first launch. Keep the API token and any Supabase or PostgreSQL credentials in that per-user file. If upgrading from an older EXE, move your `.env` from beside the executable to the new location before launching the upgrade. The startup log is at `%LOCALAPPDATA%\ChatArchive\chatarchive.log`.
+
+If a configured folder was previously shared, rotate the credentials it contained and update your private `.env`.
+
 ## 🗄️ Supabase Integration (Optional)
 
 ChatArchive supports optional Supabase integration for cloud storage and PostgreSQL database, enabling multi-device access to your conversation history.

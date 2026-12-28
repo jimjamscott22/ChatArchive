@@ -28,6 +28,12 @@
 
 The frontend expects the API at `http://localhost:8000`.
 
+## Windows distribution
+
+From the repository root on Windows, run `.\build.ps1` after syncing the backend environment. The script prints the path to the shareable `ChatArchive.zip`. Its input is a fresh PyInstaller output directory, with environment files, logs, and links rejected before packaging.
+
+The packaged application reads `%LOCALAPPDATA%\ChatArchive\.env` and writes `%LOCALAPPDATA%\ChatArchive\chatarchive.log`. Process environment variables take precedence. Source runs read `backend/.env` and log to the console. For an upgrade, move your existing `.env` from the executable's directory into `%LOCALAPPDATA%\ChatArchive` before launch.
+
 ## Export bundle resources
 
 Apply the additive PostgreSQL migration before deploying bundle import:
