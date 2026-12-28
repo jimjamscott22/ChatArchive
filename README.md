@@ -148,6 +148,10 @@ Create `%LOCALAPPDATA%\ChatArchive` and put your `.env` there before first launc
 
 If a configured folder was previously shared, rotate the credentials it contained and update your private `.env`.
 
+### LAN access
+
+Run ChatArchive on loopback and expose it through an HTTPS reverse proxy on the same host. If you previously set `CHATARCHIVE_HOST=0.0.0.0`, remove that setting before restarting. Serve the built UI and API together through the proxy so the browser sends its bearer token only to the HTTPS origin. See the [LAN deployment instructions](docs/DEVELOPMENT.md#https-access-on-your-lan).
+
 ## 🗄️ Supabase Integration (Optional)
 
 ChatArchive supports optional Supabase integration for cloud storage and PostgreSQL database, enabling multi-device access to your conversation history.

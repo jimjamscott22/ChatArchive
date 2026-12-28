@@ -16,6 +16,12 @@ from sqlalchemy.exc import IntegrityError, OperationalError, ProgrammingError
 from sqlalchemy.orm import Session, joinedload
 import uvicorn
 
+from app.runtime_config import load_runtime_env, resolve_bind_host
+
+if __name__ == "__main__":
+    load_runtime_env()
+    bind_host = resolve_bind_host(os.environ.get("CHATARCHIVE_HOST"))
+
 from app.auth import configure_api_middleware
 from app.database import get_db, DATABASE_MODE
 from app.importers.chatgpt import parse_chatgpt_export
@@ -81,7 +87,7 @@ app = FastAPI(title="ChatArchive API")
 
 configure_api_middleware(
     app,
-    allowed_origins=["http://localhost:5173"],
+    allowed_origins=["http://localhost:5173", "http://127.0.0.1:5173", "http://[::1]:5173"],
 )
 
 
@@ -2324,7 +2330,7 @@ if _frontend_dist and _frontend_dist.exists():
 if __name__ == "__main__":
     uvicorn.run(
         "app.main:app",
-        host=os.environ.get("CHATARCHIVE_HOST", "127.0.0.1"),
+        host=bind_host,
         port=8000,
         reload=True,
     )

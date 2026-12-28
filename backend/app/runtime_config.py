@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from ipaddress import ip_address
 import os
 from pathlib import Path
 import sys
@@ -38,3 +39,20 @@ def get_runtime_paths() -> RuntimePaths:
 
 def load_runtime_env() -> None:
     load_dotenv(dotenv_path=get_runtime_paths().env_file, override=False)
+
+
+def resolve_bind_host(raw_host: str | None) -> str:
+    if raw_host is None or raw_host.lower() == "localhost":
+        return "127.0.0.1"
+
+    message = (
+        "CHATARCHIVE_HOST must be a loopback address. Remove the setting to use 127.0.0.1. "
+        "For LAN access, use a same-host HTTPS reverse proxy."
+    )
+    try:
+        address = ip_address(raw_host)
+    except ValueError:
+        raise RuntimeError(message) from None
+    if not address.is_loopback or "%" in raw_host:
+        raise RuntimeError(message)
+    return str(address)
