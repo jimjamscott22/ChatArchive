@@ -1,10 +1,15 @@
-// When the backend serves this bundle (port 8000), call it same-origin so
-// opening the app via 127.0.0.1 vs localhost doesn't trip CORS. The Vite dev
-// server (5173) still targets the backend directly.
-export const API_URL =
-  typeof window !== "undefined" && window.location.port === "8000"
-    ? window.location.origin
-    : "http://localhost:8000";
+const LOOPBACK_NAMES = new Set(["localhost", "127.0.0.1", "[::1]"]);
+
+export function resolveApiBase(page: URL, isDev: boolean): string {
+  if (isDev && page.protocol === "http:" && page.port === "5173" && LOOPBACK_NAMES.has(page.hostname)) {
+    return "http://localhost:8000";
+  }
+  return page.origin;
+}
+
+export const API_URL = typeof window === "undefined"
+  ? ""
+  : resolveApiBase(new URL(window.location.href), import.meta.env.DEV);
 
 const TOKEN_KEY = "chatarchive_api_token";
 

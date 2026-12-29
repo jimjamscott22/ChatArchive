@@ -3,11 +3,11 @@ from __future__ import annotations
 import os
 from typing import Any
 
-from dotenv import load_dotenv
 from supabase import create_client, Client
 
-# Load environment variables from .env file
-load_dotenv()
+from app.runtime_config import load_runtime_env
+
+load_runtime_env()
 
 # Supabase configuration
 SUPABASE_URL = os.getenv("SUPABASE_URL")

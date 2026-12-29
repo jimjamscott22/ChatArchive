@@ -101,7 +101,7 @@ Full-stack app: **React + TypeScript** frontend, **FastAPI** backend, **Supabase
 ### Frontend (`frontend/src/`)
 
 - **`App.tsx`** — Single large component (~4000 lines) containing almost all UI: list, viewer, import, tags, projects, search, analytics, export, theme picker.
-- **`api.ts`** — Hardcoded `API_URL = "http://localhost:8000"` plus `apiFetch()` (attaches the Bearer token from `localStorage`).
+- **`api.ts`** — Uses the built UI's origin for the API and `http://localhost:8000` for local Vite development. `apiFetch()` attaches the Bearer token from `localStorage`.
 - **`main.tsx`** — React 18 mount point.
 - **`components/`** — `ModalShell.tsx` (shared dialog) and `AuthGate.tsx` (token prompt; verifies with `GET /stats`).
 - **`styles.css`** — **Plain hand-written CSS. There is no Tailwind** (no `tailwind` dependency, no `tailwind.config.*`, no PostCSS). Tokens live on `:root` and `[data-theme="..."]` (11 themes). Reuse those variables (`--bg-primary`, `--text-primary`, `--accent`, `--surface-panel`, `--shadow-md`, …); utility classes like `flex gap-4` will silently do nothing.
@@ -158,7 +158,7 @@ SUPABASE_DB_PASSWORD=<db password>
 SUPABASE_BUCKET_NAME=chatarchive-exports        # optional, this is the default
 DATABASE_URL=postgresql://postgres:<password>@<pooler-host>:5432/postgres
 APP_API_TOKEN=<generate with: python -c "import secrets; print(secrets.token_hex(32))">
-CHATARCHIVE_HOST=127.0.0.1                      # optional, default; set to 0.0.0.0 for LAN access
+CHATARCHIVE_HOST=127.0.0.1                      # optional, default; loopback only
 ```
 
 There is **no `SUPABASE_KEY`** variable — that name is read nowhere in the codebase.
@@ -206,10 +206,7 @@ prompts for it once and stores it in the browser's `localStorage`.
 - **No SQLite fallback, by design.** `_make_engine()` raises on any non-`postgresql`
   mode. A stale `backend/chatarchive.db` file exists but is a leftover artifact and
   is gitignored (`*.db`) — it is not used.
-- **`frontend/src/api.ts` has a hardcoded `API_URL`** (`http://localhost:8000`).
-  Works in the PyInstaller build only because the bundled backend also listens
-  on 8000. All API calls go through `apiFetch()` there, which attaches the
-  stored token — don't call raw `fetch()` against `API_URL` from `App.tsx`.
+- **The built frontend uses same-origin API URLs.** Use the [HTTPS LAN deployment](docs/DEVELOPMENT.md#https-access-on-your-lan) for remote access. All API calls go through `apiFetch()` in `frontend/src/api.ts`, which attaches the stored token.
 - **No Tailwind** — see the frontend section. Use the `styles.css` CSS variables, and preserve both the core and semantic token layers for all 11 themes.
 - **Root-level `.py` scripts in `backend/`** (`migrate_*.py`, `init_db.py`,
   `check_schema.py`) are one-off migration/inspection utilities, not part of the app.

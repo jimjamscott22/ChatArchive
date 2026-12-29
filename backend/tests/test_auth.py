@@ -13,7 +13,7 @@ from fastapi import FastAPI
 @pytest.fixture
 def auth(monkeypatch):
     monkeypatch.setenv("APP_API_TOKEN", "test-api-token")
-    monkeypatch.setattr("dotenv.load_dotenv", lambda: None)
+    monkeypatch.setattr("app.runtime_config.load_runtime_env", lambda: None)
     spec = importlib.util.spec_from_file_location(
         "auth_under_test", Path(__file__).parents[1] / "app" / "auth.py"
     )

@@ -3,12 +3,12 @@ from __future__ import annotations
 import logging
 import os
 
-from dotenv import load_dotenv
 from sqlalchemy import create_engine, text
 from sqlalchemy.orm import sessionmaker
 
-# Load environment variables
-load_dotenv()
+from app.runtime_config import get_runtime_paths, load_runtime_env
+
+load_runtime_env()
 
 # Supabase configuration
 SUPABASE_URL = os.getenv("SUPABASE_URL")
@@ -64,7 +64,7 @@ def _init_engine():
     if not pg_url:
         raise RuntimeError(
             "Supabase database is not configured. Set DATABASE_URL, or set "
-            "SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY."
+            f"SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in {get_runtime_paths().env_file}."
         )
 
     try:
@@ -75,7 +75,7 @@ def _init_engine():
         return eng, "postgresql"
     except Exception as exc:
         raise RuntimeError(
-            "PostgreSQL connection failed. Set DATABASE_URL in backend/.env to the "
+            f"PostgreSQL connection failed. Set DATABASE_URL in {get_runtime_paths().env_file} to the "
             "Supabase Session/Transaction Pooler URI and verify credentials."
         ) from exc
 
